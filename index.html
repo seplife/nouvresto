@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IvoireRestaurant — Saveurs de Divo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&family=Italiana&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ====== NAVBAR ====== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-logo">Ivoire<span>Restaurant</span></div>
+  <div class="nav-links" id="navLinks">
+    <a class="nav-link active" onclick="showPage('home')">Accueil</a>
+    <a class="nav-link" onclick="showPage('menu')">Menu</a>
+    <a class="nav-link" onclick="showPage('track')">Suivi</a>
+    <a class="nav-link" onclick="showPage('profile')">Profil</a>
+    <a class="nav-link" onclick="showPage('admin')" style="color:var(--gold);">Admin</a>
+    <a class="nav-link" onclick="showPage('livreur')" style="color:#4CAF50;">Livreur</a>
+  </div>
+  <div class="nav-actions">
+    <button class="btn-nav btn-login" onclick="openModal('loginModal')">Connexion</button>
+    <button class="cart-btn" onclick="toggleCart()">
+      🛒
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="btn-nav btn-order" onclick="showPage('menu')">Commander</button>
+  </div>
+  <div class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav">
+  <div class="mob-nav-item active" onclick="showPage('home');setMobActive(this)">
+    <span class="mob-nav-icon">🏠</span>
+    <span class="mob-nav-label">Accueil</span>
+  </div>
+  <div class="mob-nav-item" onclick="showPage('menu');setMobActive(this)">
+    <span class="mob-nav-icon">🍽️</span>
+    <span class="mob-nav-label">Menu</span>
+  </div>
+  <div class="mob-nav-item" onclick="toggleCart()">
+    <span class="mob-nav-icon">🛒</span>
+    <span class="mob-nav-label">Panier</span>
+  </div>
+  <div class="mob-nav-item" onclick="showPage('track');setMobActive(this)">
+    <span class="mob-nav-icon">📦</span>
+    <span class="mob-nav-label">Suivi</span>
+  </div>
+  <div class="mob-nav-item" onclick="showPage('profile');setMobActive(this)">
+    <span class="mob-nav-icon">👤</span>
+    <span class="mob-nav-label">Profil</span>
+  </div>
+</div>
+
+<!-- ====== HOME PAGE ====== -->
+<div class="page active" id="page-home">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div>
+        <div class="hero-tag">🌍 Cuisine Ivoirienne Authentique</div>
+        <h1 class="hero-title">
+          Les saveurs<br>de <em>Côte d'Ivoire</em><br>à votre porte
+        </h1>
+        <p class="hero-sub">Découvrez nos plats traditionnels préparés avec passion, livrés directement chez vous à Abidjan. Commandez en quelques secondes via WhatsApp.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="showPage('menu')">Voir le menu 🍽️</button>
+          <button class="btn-secondary" onclick="openModal('trackModal')">Suivre ma commande</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-num">500+</div>
+            <div class="stat-label">Plats servis/jour</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">4.8⭐</div>
+            <div class="stat-label">Note clients</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">30min</div>
+            <div class="stat-label">Livraison rapide</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-plate">🍲
+          <div class="floating-badge badge-1">
+            <div class="badge-title">🔥 Plat du jour</div>
+            <div class="badge-sub">Attiéké Poisson</div>
+          </div>
+          <div class="floating-badge badge-2">
+            <div class="badge-title">✅ Livraison Divo</div>
+            <div class="badge-sub">30-45 min</div>
+          </div>
+          <div class="floating-badge badge-3">
+            <div class="badge-title">📱 Mobile Money</div>
+            <div class="badge-sub">MTN · Orange · Moov</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <div class="categories-bg">
+    <div class="categories-inner">
+      <p class="section-label">Explorer par catégorie</p>
+      <div class="categories-grid" id="homeCats">
+        <div class="cat-card active" onclick="filterCat('all')">
+          <div class="cat-icon">🍽️</div>
+          <div class="cat-name">Tout voir</div>
+          <div class="cat-count">24 plats</div>
+        </div>
+        <div class="cat-card" onclick="filterCat('entree')">
+          <div class="cat-icon">🥗</div>
+          <div class="cat-name">Entrées</div>
+          <div class="cat-count">6 plats</div>
+        </div>
+        <div class="cat-card" onclick="filterCat('plat')">
+          <div class="cat-icon">🍲</div>
+          <div class="cat-name">Plats</div>
+          <div class="cat-count">12 plats</div>
+        </div>
+        <div class="cat-card" onclick="filterCat('dessert')">
+          <div class="cat-icon">🍮</div>
+          <div class="cat-name">Desserts</div>
+          <div class="cat-count">4 plats</div>
+        </div>
+        <div class="cat-card" onclick="filterCat('boisson')">
+          <div class="cat-icon">🥤</div>
+          <div class="cat-name">Boissons</div>
+          <div class="cat-count">8 articles</div>
+        </div>
+        <div class="cat-card" onclick="filterCat('promo')">
+          <div class="cat-icon">🏷️</div>
+          <div class="cat-name">Promos</div>
+          <div class="cat-count">5 offres</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURED -->
+  <section class="section">
+    <div class="section-header">
+      <div>
+        <p class="section-label">Nos spécialités</p>
+        <h2 class="section-title">Plats <span>populaires</span></h2>
+        <p class="section-sub">Les favoris de nos clients abidjanais</p>
+      </div>
+      <button class="btn-secondary" onclick="showPage('menu')" style="padding:12px 24px;background:transparent;border:1.5px solid var(--border);border-radius:100px;color:var(--text2);font-weight:600;cursor:pointer;">Tout voir →</button>
+    </div>
+    <div class="menu-grid" id="featuredGrid"></div>
+  </section>
+
+  <!-- FEATURES -->
+  <div class="highlight-section">
+    <div style="max-width:1200px;margin:0 auto;">
+      <div style="text-align:center;margin-bottom:48px;">
+        <p class="section-label" style="color:var(--gold);">Pourquoi nous choisir</p>
+        <h2 class="section-title" style="color:white;">Votre satisfaction,<br><span>notre priorité</span></h2>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <div class="feature-title">Commande via WhatsApp</div>
+          <div class="feature-desc">Confirmez votre commande directement sur WhatsApp. Simple, rapide et sécurisé.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💳</div>
+          <div class="feature-title">Mobile Money</div>
+          <div class="feature-desc">Payez avec MTN, Orange Money ou Moov Money. Paiement à la livraison aussi disponible.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🚀</div>
+          <div class="feature-title">Livraison Express</div>
+          <div class="feature-desc">Livraison en 30-45 minutes dans toute la ville d'Abidjan et ses communes.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">👨‍🍳</div>
+          <div class="feature-title">Cuisine Authentique</div>
+          <div class="feature-desc">Nos chefs préparent des plats traditionnels ivoiriens avec des ingrédients frais.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== MENU PAGE ====== -->
+<div class="page" id="page-menu" style="padding-top:70px;">
+  <div style="background:var(--dark);padding:40px;">
+    <div style="max-width:1200px;margin:0 auto;">
+      <h1 style="color:white;font-size:2.5rem;">Notre <span style="color:var(--gold);">Menu</span></h1>
+      <p style="color:rgba(255,255,255,0.5);margin-top:8px;">Plats traditionnels ivoiriens et africains</p>
+    </div>
+  </div>
+  <div style="max-width:1200px;margin:0 auto;padding:32px 40px;">
+    <!-- FILTERS -->
+    <div class="filter-bar">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Rechercher un plat..." id="searchInput" oninput="filterMenu()">
+      </div>
+      <select class="filter-select" id="catFilter" onchange="filterMenu()">
+        <option value="">Toutes catégories</option>
+        <option value="entree">Entrées</option>
+        <option value="plat">Plats principaux</option>
+        <option value="dessert">Desserts</option>
+        <option value="boisson">Boissons</option>
+      </select>
+      <select class="filter-select" id="sortFilter" onchange="filterMenu()">
+        <option value="">Trier par</option>
+        <option value="price-asc">Prix croissant</option>
+        <option value="price-desc">Prix décroissant</option>
+        <option value="popular">Popularité</option>
+        <option value="promo">Promotions</option>
+      </select>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</div>
+
+<!-- ====== PRODUCT DETAIL PAGE ====== -->
+<div class="page" id="page-product" style="padding-top:70px;background:var(--bg);">
+  <div style="max-width:1000px;margin:0 auto;padding:32px 40px 0;">
+    <button class="back-btn" onclick="showPage('menu')">← Retour au menu</button>
+  </div>
+  <div class="product-detail" id="productDetail"></div>
+</div>
+
+<!-- ====== ORDER TRACKING ====== -->
+<div class="page" id="page-track" style="padding-top:70px;">
+  <div style="background:var(--dark);padding:40px;">
+    <div style="max-width:700px;margin:0 auto;">
+      <h1 style="color:white;font-size:2.2rem;">Suivi de <span style="color:var(--gold);">commande</span></h1>
+      <p style="color:rgba(255,255,255,0.5);margin-top:8px;">Entrez votre numéro de commande</p>
+      <div style="display:flex;gap:12px;margin-top:24px;">
+        <input type="text" placeholder="Ex: CMD-2024-001" id="trackInput" class="form-input" style="flex:1;">
+        <button class="btn-primary" onclick="trackOrder()" style="padding:14px 28px;border-radius:14px;">Rechercher</button>
+      </div>
+    </div>
+  </div>
+  <div style="max-width:700px;margin:0 auto;padding:40px;">
+    <div id="trackResult"></div>
+    <!-- DEMO ORDER -->
+    <div id="demoTrack">
+      <div style="background:var(--white);border-radius:24px;border:1px solid var(--border);padding:28px;margin-bottom:24px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
+          <div>
+            <p style="font-size:0.8rem;color:var(--text3);">Commande</p>
+            <h3 style="font-size:1.2rem;">CMD-2026-042</h3>
+          </div>
+          <span class="status status-delivery">🚚 En livraison</span>
+        </div>
+        <div style="background:var(--bg);border-radius:16px;padding:16px;margin-bottom:20px;">
+          <div style="display:flex;gap:12px;align-items:center;margin-bottom:8px;">
+            <span style="font-size:1.5rem;">🍲</span>
+            <div>
+              <p style="font-weight:600;font-size:0.9rem;">Attiéké Poisson Braisé × 2</p>
+              <p style="color:var(--primary);font-weight:700;">4 500 FCFA</p>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:0.875rem;color:var(--text3);margin-bottom:8px;">
+          <span>Livreur</span><span style="font-weight:600;color:var(--text);">Kouamé Jean — 📱 07 XX XX XX</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:0.875rem;color:var(--text3);margin-bottom:20px;">
+          <span>Adresse</span><span style="font-weight:600;color:var(--text);">Grémian</span>
+        </div>
+        <div class="track-steps">
+          <div class="track-step done">
+            <div class="step-dot">✓</div>
+            <div class="step-info"><h4>Commande reçue</h4><p>Votre commande a été enregistrée — 12:30</p></div>
+          </div>
+          <div class="track-step done">
+            <div class="step-dot">✓</div>
+            <div class="step-info"><h4>Confirmée</h4><p>Paiement validé — 12:32</p></div>
+          </div>
+          <div class="track-step done">
+            <div class="step-dot">✓</div>
+            <div class="step-info"><h4>En préparation</h4><p>Nos chefs préparent votre commande — 12:35</p></div>
+          </div>
+          <div class="track-step active">
+            <div class="step-dot">🚚</div>
+            <div class="step-info"><h4>En livraison</h4><p>Kouamé est en route — 13:00</p></div>
+          </div>
+          <div class="track-step">
+            <div class="step-dot">🏠</div>
+            <div class="step-info"><h4>Livrée</h4><p>Bonne dégustation !</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== PROFILE PAGE ====== -->
+<div class="page" id="page-profile" style="padding-top:70px;background:var(--bg);">
+  <div class="profile-header">
+    <div class="profile-avatar">👤</div>
+    <h2 class="profile-name">Kouassi Amani</h2>
+    <p class="profile-email">kouassi.amani@email.com</p>
+    <div style="display:flex;gap:20px;justify-content:center;margin-top:20px;">
+      <div style="text-align:center;">
+        <div style="color:var(--gold);font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;">12</div>
+        <div style="color:rgba(255,255,255,0.5);font-size:0.8rem;">Commandes</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="color:var(--gold);font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;">4.9</div>
+        <div style="color:rgba(255,255,255,0.5);font-size:0.8rem;">Note</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="color:var(--gold);font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;">2</div>
+        <div style="color:rgba(255,255,255,0.5);font-size:0.8rem;">Favoris</div>
+      </div>
+    </div>
+  </div>
+  <div class="profile-body">
+    <div class="profile-card">
+      <h3 style="font-size:1.1rem;margin-bottom:20px;">📦 Historique des commandes</h3>
+      <table style="width:100%;">
+        <thead>
+          <tr>
+            <th style="padding:10px;text-align:left;font-size:0.8rem;color:var(--text3);">Commande</th>
+            <th style="padding:10px;text-align:left;font-size:0.8rem;color:var(--text3);">Date</th>
+            <th style="padding:10px;text-align:left;font-size:0.8rem;color:var(--text3);">Total</th>
+            <th style="padding:10px;text-align:left;font-size:0.8rem;color:var(--text3);">Statut</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:12px 10px;font-size:0.875rem;font-weight:600;">CMD-042</td>
+            <td style="padding:12px 10px;font-size:0.875rem;color:var(--text3);">22 Mar 2024</td>
+            <td style="padding:12px 10px;font-size:0.875rem;font-weight:700;color:var(--primary);">4 500 FCFA</td>
+            <td style="padding:12px 10px;"><span class="status status-delivery">En livraison</span></td>
+          </tr>
+          <tr>
+            <td style="padding:12px 10px;font-size:0.875rem;font-weight:600;">CMD-031</td>
+            <td style="padding:12px 10px;font-size:0.875rem;color:var(--text3);">18 Mar 2024</td>
+            <td style="padding:12px 10px;font-size:0.875rem;font-weight:700;color:var(--primary);">6 000 FCFA</td>
+            <td style="padding:12px 10px;"><span class="status status-done">Livrée</span></td>
+          </tr>
+          <tr>
+            <td style="padding:12px 10px;font-size:0.875rem;font-weight:600;">CMD-018</td>
+            <td style="padding:12px 10px;font-size:0.875rem;color:var(--text3);">10 Mar 2024</td>
+            <td style="padding:12px 10px;font-size:0.875rem;font-weight:700;color:var(--primary);">3 200 FCFA</td>
+            <td style="padding:12px 10px;"><span class="status status-done">Livrée</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="profile-card">
+      <h3 style="font-size:1.1rem;margin-bottom:20px;">⚙️ Informations personnelles</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nom complet</label>
+          <input class="form-input" value="Kouassi Amani">
+        </div>
+        <div class="form-group">
+          <label>Téléphone</label>
+          <input class="form-input" value="+225 07 00 00 00">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input class="form-input" value="kouassi.amani@email.com">
+      </div>
+      <div class="form-group">
+        <label>Adresse par défaut</label>
+        <input class="form-input" value="Grémian, Rue des Jardins, Divo">
+      </div>
+      <button class="btn-submit" style="max-width:200px;" onclick="showToast('✅ Profil mis à jour','success')">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ====== ADMIN DASHBOARD ====== -->
+<div class="page" id="page-admin">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-logo">
+        <h3>🍽️ IvoireRestaurant</h3>
+        <p>Tableau de bord Admin</p>
+      </div>
+      <ul class="sidebar-nav">
+        <li><a class="active" onclick="showAdminSection('dashboard')"><span class="nav-icon">📊</span> Dashboard</a></li>
+        <li><a onclick="showAdminSection('products')"><span class="nav-icon">🍲</span> Produits</a></li>
+        <li><a onclick="showAdminSection('orders')"><span class="nav-icon">📦</span> Commandes</a></li>
+        <li><a onclick="showAdminSection('users')"><span class="nav-icon">👥</span> Utilisateurs</a></li>
+        <li><a onclick="showAdminSection('livreurs')"><span class="nav-icon">🚴</span> Livreurs</a></li>
+        <li><a onclick="showAdminSection('reviews')"><span class="nav-icon">⭐</span> Avis</a></li>
+        <li style="margin-top:20px;border-top:1px solid rgba(255,255,255,0.08);padding-top:20px;">
+          <a onclick="showPage('home')"><span class="nav-icon">🏠</span> Voir le site</a>
+        </li>
+      </ul>
+    </aside>
+    <main class="admin-content">
+
+      <!-- DASHBOARD -->
+      <div class="admin-section active" id="admin-dashboard">
+        <h2 style="margin-bottom:8px;">Bienvenue 👋</h2>
+        <p style="color:var(--text3);margin-bottom:28px;font-size:0.9rem;">Voici un aperçu de votre restaurant aujourd'hui</p>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-card-icon" style="background:rgba(212,82,26,0.1);">📦</div>
+            <div class="stat-card-val">48</div>
+            <div class="stat-card-label">Commandes aujourd'hui</div>
+            <div class="stat-card-change change-up">↑ +12% vs hier</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon" style="background:rgba(42,102,64,0.1);">💰</div>
+            <div class="stat-card-val">216k</div>
+            <div class="stat-card-label">Chiffre d'affaires (FCFA)</div>
+            <div class="stat-card-change change-up">↑ +8% ce mois</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon" style="background:rgba(240,165,0,0.1);">👥</div>
+            <div class="stat-card-val">342</div>
+            <div class="stat-card-label">Clients actifs</div>
+            <div class="stat-card-change change-up">↑ +24 nouveaux</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon" style="background:rgba(21,101,192,0.1);">🚴</div>
+            <div class="stat-card-val">8</div>
+            <div class="stat-card-label">Livreurs actifs</div>
+            <div class="stat-card-change change-down">↓ 2 en pause</div>
+          </div>
+        </div>
+        <div class="charts-row">
+          <div class="chart-card">
+            <div class="chart-title">📈 Commandes — 7 derniers jours</div>
+            <div class="bar-chart">
+              <div class="bar-wrap"><div class="bar-val">32</div><div class="bar" style="height:60%;"></div><div class="bar-label">Lun</div></div>
+              <div class="bar-wrap"><div class="bar-val">45</div><div class="bar" style="height:85%;"></div><div class="bar-label">Mar</div></div>
+              <div class="bar-wrap"><div class="bar-val">28</div><div class="bar" style="height:52%;"></div><div class="bar-label">Mer</div></div>
+              <div class="bar-wrap"><div class="bar-val">56</div><div class="bar" style="height:100%;"></div><div class="bar-label">Jeu</div></div>
+              <div class="bar-wrap"><div class="bar-val">41</div><div class="bar" style="height:73%;"></div><div class="bar-label">Ven</div></div>
+              <div class="bar-wrap"><div class="bar-val">62</div><div class="bar" style="height:110%;background:linear-gradient(180deg,var(--gold),var(--primary));"></div><div class="bar-label">Sam</div></div>
+              <div class="bar-wrap"><div class="bar-val">48</div><div class="bar" style="height:85%;"></div><div class="bar-label">Dim</div></div>
+            </div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title">🥧 Top catégories</div>
+            <div style="padding:12px 0;">
+              <div style="margin-bottom:16px;">
+                <div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:6px;">
+                  <span>🍲 Plats principaux</span><span style="font-weight:700;">52%</span>
+                </div>
+                <div style="height:8px;background:var(--bg);border-radius:4px;overflow:hidden;">
+                  <div style="height:100%;width:52%;background:var(--primary);border-radius:4px;"></div>
+                </div>
+              </div>
+              <div style="margin-bottom:16px;">
+                <div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:6px;">
+                  <span>🥤 Boissons</span><span style="font-weight:700;">22%</span>
+                </div>
+                <div style="height:8px;background:var(--bg);border-radius:4px;overflow:hidden;">
+                  <div style="height:100%;width:22%;background:var(--gold);border-radius:4px;"></div>
+                </div>
+              </div>
+              <div style="margin-bottom:16px;">
+                <div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:6px;">
+                  <span>🥗 Entrées</span><span style="font-weight:700;">15%</span>
+                </div>
+                <div style="height:8px;background:var(--bg);border-radius:4px;overflow:hidden;">
+                  <div style="height:100%;width:15%;background:var(--green);border-radius:4px;"></div>
+                </div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:6px;">
+                  <span>🍮 Desserts</span><span style="font-weight:700;">11%</span>
+                </div>
+                <div style="height:8px;background:var(--bg);border-radius:4px;overflow:hidden;">
+                  <div style="height:100%;width:11%;background:#7B1FA2;border-radius:4px;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="admin-table">
+          <div class="table-header">
+            <h3>📦 Commandes récentes</h3>
+            <button class="btn-action btn-view" onclick="showAdminSection('orders')">Voir tout</button>
+          </div>
+          <table>
+            <thead><tr><th>ID</th><th>Client</th><th>Plats</th><th>Total</th><th>Statut</th><th>Actions</th></tr></thead>
+            <tbody>
+              <tr><td><strong>CMD-042</strong></td><td>Kouassi Amani</td><td>Attiéké Poisson ×2</td><td style="color:var(--primary);font-weight:700;">4 500 F</td><td><span class="status status-delivery">En livraison</span></td><td><div class="action-btns"><button class="btn-action btn-view">Voir</button><button class="btn-action btn-edit">Modifier</button></div></td></tr>
+              <tr><td><strong>CMD-041</strong></td><td>Bamba Sékou</td><td>Foutou Soupe ×1</td><td style="color:var(--primary);font-weight:700;">3 000 F</td><td><span class="status status-prep">En prép.</span></td><td><div class="action-btns"><button class="btn-action btn-view">Voir</button><button class="btn-action btn-edit">Modifier</button></div></td></tr>
+              <tr><td><strong>CMD-040</strong></td><td>Touré Mariam</td><td>Aloco + Kedjenou ×3</td><td style="color:var(--primary);font-weight:700;">7 500 F</td><td><span class="status status-confirmed">Confirmée</span></td><td><div class="action-btns"><button class="btn-action btn-view">Voir</button><button class="btn-action btn-edit">Modifier</button></div></td></tr>
+              <tr><td><strong>CMD-039</strong></td><td>N'Goran Paul</td><td>Bangui Poulet ×2</td><td style="color:var(--primary);font-weight:700;">5 000 F</td><td><span class="status status-done">Livrée</span></td><td><div class="action-btns"><button class="btn-action btn-view">Voir</button><button class="btn-action btn-edit">Modifier</button></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PRODUCTS ADMIN -->
+      <div class="admin-section" id="admin-products">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:16px;">
+          <div>
+            <h2 style="margin-bottom:4px;">Gestion des produits</h2>
+            <p style="color:var(--text3);font-size:0.9rem;">24 produits au catalogue</p>
+          </div>
+          <button class="btn-primary" onclick="openModal('addProductModal')" style="padding:12px 24px;border-radius:12px;">+ Ajouter un plat</button>
+        </div>
+        <div class="admin-table">
+          <table>
+            <thead><tr><th>Plat</th><th>Catégorie</th><th>Prix</th><th>Dispo</th><th>Note</th><th>Actions</th></tr></thead>
+            <tbody id="adminProductTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ORDERS ADMIN -->
+      <div class="admin-section" id="admin-orders">
+        <h2 style="margin-bottom:24px;">Gestion des commandes</h2>
+        <div style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;">
+          <button class="btn-action btn-view" onclick="filterOrders('')" style="padding:8px 16px;">Toutes</button>
+          <button class="btn-action" style="background:#FFF3E0;color:#E65100;padding:8px 16px;border-radius:8px;" onclick="filterOrders('pending')">En attente</button>
+          <button class="btn-action" style="background:#E8F5E9;color:#2E7D32;padding:8px 16px;border-radius:8px;" onclick="filterOrders('delivery')">En livraison</button>
+          <button class="btn-action" style="background:#F1F8E9;color:#33691E;padding:8px 16px;border-radius:8px;" onclick="filterOrders('done')">Livrées</button>
+        </div>
+        <div class="admin-table">
+          <table>
+            <thead><tr><th>ID</th><th>Client</th><th>Plats</th><th>Paiement</th><th>Total</th><th>Statut</th><th>Actions</th></tr></thead>
+            <tbody>
+              <tr><td><strong>CMD-042</strong></td><td>Kouassi Amani<br><small style="color:var(--text3);">07 00 11 22</small></td><td>Attiéké Poisson ×2</td><td><span class="tag tag-new">MTN Money</span></td><td style="font-weight:700;color:var(--primary);">4 500 F</td><td><span class="status status-delivery">En livraison</span></td><td><div class="action-btns"><button class="btn-action btn-view">Voir</button><select class="filter-select" style="padding:6px;font-size:0.75rem;" onchange="showToast('✅ Statut mis à jour','success')"><option>Changer statut</option><option>Confirmée</option><option>En prép.</option><option>En livraison</option><option>Livrée</option><option>Annulée</option></select></div></td></tr>
+              <tr><td><strong>CMD-041</strong></td><td>Bamba Sékou<br><small style="color:var(--text3);">05 22 33 44</small></td><td>Foutou Soupe ×1</td><td><span class="tag" style="background:#E8F5E9;color:#2E7D32;">Orange Money</span></td><td style="font-weight:700;color:var(--primary);">3 000 F</td><td><span class="status status-prep">En prép.</span></td><td><div class="action-btns"><button class="btn-action btn-view">Voir</button><select class="filter-select" style="padding:6px;font-size:0.75rem;" onchange="showToast('✅ Statut mis à jour','success')"><option>Changer statut</option><option>Confirmée</option><option>En prép.</option><option>En livraison</option><option>Livrée</option><option>Annulée</option></select></div></td></tr>
+              <tr><td><strong>CMD-040</strong></td><td>Touré Mariam<br><small style="color:var(--text3);">01 44 55 66</small></td><td>Aloco + Kedjenou ×3</td><td><span class="tag" style="background:#F3E5F5;color:#6A1B9A;">À la livraison</span></td><td style="font-weight:700;color:var(--primary);">7 500 F</td><td><span class="status status-confirmed">Confirmée</span></td><td><div class="action-btns"><button class="btn-action btn-view">Voir</button><select class="filter-select" style="padding:6px;font-size:0.75rem;" onchange="showToast('✅ Statut mis à jour','success')"><option>Changer statut</option><option>Confirmée</option><option>En prép.</option><option>En livraison</option><option>Livrée</option><option>Annulée</option></select></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- USERS ADMIN -->
+      <div class="admin-section" id="admin-users">
+        <h2 style="margin-bottom:24px;">Gestion des utilisateurs</h2>
+        <div class="admin-table">
+          <table>
+            <thead><tr><th>Utilisateur</th><th>Email</th><th>Téléphone</th><th>Rôle</th><th>Commandes</th><th>Actions</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Kouassi Amani</strong></td><td>k.amani@email.com</td><td>07 00 11 22</td><td><span class="tag tag-new">Client</span></td><td>12</td><td><div class="action-btns"><button class="btn-action btn-view">Voir</button><button class="btn-action btn-del">Suspendre</button></div></td></tr>
+              <tr><td><strong>Bamba Sékou</strong></td><td>b.sekou@email.com</td><td>05 22 33 44</td><td><span class="tag tag-new">Client</span></td><td>7</td><td><div class="action-btns"><button class="btn-action btn-view">Voir</button><button class="btn-action btn-del">Suspendre</button></div></td></tr>
+              <tr><td><strong>Kouamé Jean</strong></td><td>k.jean@ivoire.com</td><td>07 55 66 77</td><td><span class="tag" style="background:#E8F5E9;color:#2E7D32;">Livreur</span></td><td>86</td><td><div class="action-btns"><button class="btn-action btn-view">Voir</button><button class="btn-action btn-edit">Modifier</button></div></td></tr>
+              <tr><td><strong>Admin Chef</strong></td><td>admin@ivoire.com</td><td>—</td><td><span class="tag" style="background:rgba(240,165,0,0.15);color:var(--gold);">Admin</span></td><td>—</td><td><div class="action-btns"><button class="btn-action btn-edit">Modifier</button></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- LIVREURS ADMIN -->
+      <div class="admin-section" id="admin-livreurs">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+          <h2>Gestion des livreurs</h2>
+          <button class="btn-primary" onclick="showToast('Fonctionnalité à venir','success')" style="padding:12px 24px;border-radius:12px;">+ Ajouter livreur</button>
+        </div>
+        <div class="delivery-cards" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr));">
+          <div style="background:var(--white);border-radius:20px;border:1px solid var(--border);padding:24px;">
+            <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
+              <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--gold));display:flex;align-items:center;justify-content:center;font-size:1.5rem;">🚴</div>
+              <div><h4>Kouamé Jean</h4><p style="font-size:0.8rem;color:var(--text3);">07 55 66 77</p></div>
+              <span class="status status-delivery" style="margin-left:auto;">Actif</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--bg);border-radius:14px;padding:14px;">
+              <div><p style="font-size:0.75rem;color:var(--text3);">Livraisons</p><p style="font-weight:700;">86</p></div>
+              <div><p style="font-size:0.75rem;color:var(--text3);">Note</p><p style="font-weight:700;color:var(--gold);">4.8 ⭐</p></div>
+            </div>
+          </div>
+          <div style="background:var(--white);border-radius:20px;border:1px solid var(--border);padding:24px;">
+            <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
+              <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--green),#4CAF50);display:flex;align-items:center;justify-content:center;font-size:1.5rem;">🚴</div>
+              <div><h4>Traoré Issouf</h4><p style="font-size:0.8rem;color:var(--text3);">05 88 99 00</p></div>
+              <span class="status status-pending" style="margin-left:auto;">En pause</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--bg);border-radius:14px;padding:14px;">
+              <div><p style="font-size:0.75rem;color:var(--text3);">Livraisons</p><p style="font-weight:700;">54</p></div>
+              <div><p style="font-size:0.75rem;color:var(--text3);">Note</p><p style="font-weight:700;color:var(--gold);">4.6 ⭐</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- REVIEWS ADMIN -->
+      <div class="admin-section" id="admin-reviews">
+        <h2 style="margin-bottom:24px;">Modération des avis</h2>
+        <div class="admin-table">
+          <table>
+            <thead><tr><th>Client</th><th>Plat</th><th>Note</th><th>Commentaire</th><th>Actions</th></tr></thead>
+            <tbody>
+              <tr><td>Kouassi A.</td><td>Attiéké Poisson</td><td style="color:var(--gold);">⭐⭐⭐⭐⭐</td><td style="font-size:0.82rem;max-width:200px;">Vraiment délicieux ! La sauce était parfaite.</td><td><div class="action-btns"><button class="btn-action btn-view" onclick="showToast('✅ Avis approuvé','success')">Approuver</button><button class="btn-action btn-del" onclick="showToast('🗑️ Avis supprimé')">Supprimer</button></div></td></tr>
+              <tr><td>Bamba S.</td><td>Foutou Soupe</td><td style="color:var(--gold);">⭐⭐⭐⭐</td><td style="font-size:0.82rem;max-width:200px;">Bon plat, livraison rapide. Bravo !</td><td><div class="action-btns"><button class="btn-action btn-view" onclick="showToast('✅ Avis approuvé','success')">Approuver</button><button class="btn-action btn-del" onclick="showToast('🗑️ Avis supprimé')">Supprimer</button></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ====== LIVREUR DASHBOARD ====== -->
+<div class="page" id="page-livreur">
+  <div class="livreur-layout">
+    <div class="livreur-header">
+      <div>
+        <h2>Tableau de bord — Livreur</h2>
+        <p style="color:rgba(255,255,255,0.5);font-size:0.875rem;margin-top:4px;">Kouamé Jean · Abidjan, Cocody</p>
+      </div>
+      <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+        <div class="livreur-status">
+          <div class="status-dot"></div>
+          <span>En service</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;">
+          <div style="text-align:center;background:rgba(255,255,255,0.08);border-radius:14px;padding:14px 20px;">
+            <div style="color:var(--gold);font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;">3</div>
+            <div style="color:rgba(255,255,255,0.5);font-size:0.75rem;">En cours</div>
+          </div>
+          <div style="text-align:center;background:rgba(255,255,255,0.08);border-radius:14px;padding:14px 20px;">
+            <div style="color:var(--gold);font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;">8</div>
+            <div style="color:rgba(255,255,255,0.5);font-size:0.75rem;">Aujourd'hui</div>
+          </div>
+          <div style="text-align:center;background:rgba(255,255,255,0.08);border-radius:14px;padding:14px 20px;">
+            <div style="color:var(--gold);font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;">4.8⭐</div>
+            <div style="color:rgba(255,255,255,0.5);font-size:0.75rem;">Note</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="livreur-body">
+      <h3 style="margin-bottom:20px;">📦 Commandes assignées</h3>
+      <div class="delivery-cards">
+
+        <div class="delivery-card">
+          <div class="delivery-card-header">
+            <span class="delivery-id">CMD-042</span>
+            <span class="status status-delivery">En livraison</span>
+          </div>
+          <div class="delivery-card-body">
+            <div class="delivery-info">
+              <div class="delivery-icon">👤</div>
+              <div class="delivery-text">
+                <h4>Kouassi Amani</h4>
+                <p>📱 07 00 11 22</p>
+              </div>
+            </div>
+            <div class="delivery-info">
+              <div class="delivery-icon">📍</div>
+              <div class="delivery-text">
+                <h4>Destination</h4>
+                <p>Millinnaire<br>Divo</p>
+              </div>
+            </div>
+            <div class="delivery-info">
+              <div class="delivery-icon">🍲</div>
+              <div class="delivery-text">
+                <h4>Attiéké Poisson Braisé × 2</h4>
+                <p style="color:var(--primary);font-weight:700;">4 500 FCFA · MTN Money</p>
+              </div>
+            </div>
+            <div class="delivery-actions">
+              <button class="btn-accept" onclick="showToast('✅ Livraison confirmée !','success')">✓ Livré</button>
+              <button class="btn-decline" onclick="showToast('❌ Problème signalé')">⚠ Problème</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="delivery-card">
+          <div class="delivery-card-header">
+            <span class="delivery-id">CMD-041</span>
+            <span class="status status-pending">En attente</span>
+          </div>
+          <div class="delivery-card-body">
+            <div class="delivery-info">
+              <div class="delivery-icon">👤</div>
+              <div class="delivery-text">
+                <h4>Bamba Sékou</h4>
+                <p>📱 05 22 33 44</p>
+              </div>
+            </div>
+            <div class="delivery-info">
+              <div class="delivery-icon">📍</div>
+              <div class="delivery-text">
+                <h4>Destination</h4>
+                <p>Konankro, Carrière<br>Divo</p>
+              </div>
+            </div>
+            <div class="delivery-info">
+              <div class="delivery-icon">🍲</div>
+              <div class="delivery-text">
+                <h4>Foutou Soupe × 1</h4>
+                <p style="color:var(--primary);font-weight:700;">3 000 FCFA · Orange Money</p>
+              </div>
+            </div>
+            <div class="delivery-actions">
+              <button class="btn-accept" onclick="showToast('🚀 Récupération en cours','success')">✓ Accepter</button>
+              <button class="btn-decline">Refuser</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="delivery-card">
+          <div class="delivery-card-header">
+            <span class="delivery-id">CMD-040</span>
+            <span class="status status-confirmed">Confirmée</span>
+          </div>
+          <div class="delivery-card-body">
+            <div class="delivery-info">
+              <div class="delivery-icon">👤</div>
+              <div class="delivery-text">
+                <h4>Touré Mariam</h4>
+                <p>📱 01 44 55 66</p>
+              </div>
+            </div>
+            <div class="delivery-info">
+              <div class="delivery-icon">📍</div>
+              <div class="delivery-text">
+                <h4>Destination</h4>
+                <p>Plateau<br>Divo</p>
+              </div>
+            </div>
+            <div class="delivery-info">
+              <div class="delivery-icon">🍲</div>
+              <div class="delivery-text">
+                <h4>Aloco + Kedjenou × 3</h4>
+                <p style="color:var(--primary);font-weight:700;">7 500 FCFA · À la livraison</p>
+              </div>
+            </div>
+            <div class="delivery-actions">
+              <button class="btn-accept" onclick="showToast('🚀 Départ en livraison !','success')">🚴 Partir</button>
+              <button class="btn-decline">Refuser</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== CART SIDEBAR ====== -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>🛒 Mon panier</h3>
+    <button class="close-btn" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <div class="cart-empty-icon">🛒</div>
+      <p style="font-weight:600;margin-bottom:8px;">Votre panier est vide</p>
+      <p style="font-size:0.85rem;color:var(--text3);">Ajoutez des plats pour commander</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none;">
+    <div class="cart-subtotal"><span>Sous-total</span><span id="cartSubtotal">0 FCFA</span></div>
+    <div class="cart-subtotal"><span>Livraison</span><span style="color:var(--green);">Gratuite</span></div>
+    <div class="cart-total"><span>Total</span><span id="cartTotal">0 FCFA</span></div>
+    <button class="btn-checkout" onclick="openCheckout()">Passer la commande →</button>
+  </div>
+</div>
+
+<!-- ====== MODALS ====== -->
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Connexion</h2>
+      <button class="close-btn" onclick="closeModal('loginModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Email ou téléphone</label>
+        <input class="form-input" type="text" placeholder="votre@email.com">
+      </div>
+      <div class="form-group">
+        <label>Mot de passe</label>
+        <input class="form-input" type="password" placeholder="••••••••">
+      </div>
+      <div style="text-align:right;margin-bottom:8px;"><a style="font-size:0.85rem;color:var(--primary);cursor:pointer;">Mot de passe oublié ?</a></div>
+      <button class="btn-submit" onclick="handleLogin()">Se connecter</button>
+      <div class="divider">ou continuer avec</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <button style="padding:12px;border-radius:14px;border:1.5px solid var(--border);background:white;font-size:0.875rem;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">📱 WhatsApp</button>
+        <button style="padding:12px;border-radius:14px;border:1.5px solid var(--border);background:white;font-size:0.875rem;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">📧 Google</button>
+      </div>
+      <div class="form-link">Pas encore de compte ? <a onclick="closeModal('loginModal');openModal('registerModal')">S'inscrire gratuitement</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- REGISTER MODAL -->
+<div class="modal-overlay" id="registerModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Créer un compte</h2>
+      <button class="close-btn" onclick="closeModal('registerModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Prénom</label>
+          <input class="form-input" type="text" placeholder="Kouassi">
+        </div>
+        <div class="form-group">
+          <label>Nom</label>
+          <input class="form-input" type="text" placeholder="Amani">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input class="form-input" type="email" placeholder="votre@email.com">
+      </div>
+      <div class="form-group">
+        <label>Téléphone (WhatsApp)</label>
+        <input class="form-input" type="tel" placeholder="+225 07 79 53 57 95">
+      </div>
+      <div class="form-group">
+        <label>Adresse de livraison</label>
+        <input class="form-input" type="text" placeholder="Commune, Quartier, Rue...">
+      </div>
+      <div class="form-group">
+        <label>Mot de passe</label>
+        <input class="form-input" type="password" placeholder="Minimum 8 caractères">
+      </div>
+      <button class="btn-submit" onclick="handleRegister()">Créer mon compte</button>
+      <div class="form-link">Déjà un compte ? <a onclick="closeModal('registerModal');openModal('loginModal')">Se connecter</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal" style="max-width:580px;">
+    <div class="modal-header">
+      <h2>Finaliser la commande</h2>
+      <button class="close-btn" onclick="closeModal('checkoutModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="checkoutStep1">
+        <h4 style="margin-bottom:16px;font-size:1rem;">📍 Adresse de livraison</h4>
+        <div class="form-group">
+          <label>Commune</label>
+          <select class="form-input">
+            <option>Grémian</option><option>Plateau</option><option>Konankro-Carrière</option>
+            <option>Konankro</option><option>Millionnaire</option><option>Vatican</option>
+            <option>Lebreville</option><option>Dougako</option><option>Boudoukou</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Adresse précise</label>
+          <input class="form-input" type="text" placeholder="Rue, quartier, immeuble...">
+        </div>
+        <div class="form-group">
+          <label>Téléphone WhatsApp</label>
+          <input class="form-input" type="tel" placeholder="+225 07 00 00 00" id="waNumber">
+        </div>
+        <hr style="border:none;border-top:1px solid var(--border);margin:24px 0;">
+        <h4 style="margin-bottom:16px;font-size:1rem;">💳 Mode de paiement</h4>
+        <div class="payment-options">
+          <div class="pay-opt selected" onclick="selectPayment(this,'mtn')">
+            <div class="pay-opt-icon">📱</div>
+            <div class="pay-opt-name">MTN Money</div>
+          </div>
+          <div class="pay-opt" onclick="selectPayment(this,'orange')">
+            <div class="pay-opt-icon">🟠</div>
+            <div class="pay-opt-name">Orange Money</div>
+          </div>
+          <div class="pay-opt" onclick="selectPayment(this,'moov')">
+            <div class="pay-opt-icon">💙</div>
+            <div class="pay-opt-name">Moov Money</div>
+          </div>
+          <div class="pay-opt" onclick="selectPayment(this,'cash')">
+            <div class="pay-opt-icon">💵</div>
+            <div class="pay-opt-name">À la livraison</div>
+          </div>
+        </div>
+        <div id="mobileMoneyInput" style="margin-bottom:20px;">
+          <div class="form-group">
+            <label>Numéro Mobile Money</label>
+            <input class="form-input" type="tel" placeholder="+225 07 00 00 00">
+          </div>
+        </div>
+        <div style="background:var(--bg);border-radius:16px;padding:16px;margin-bottom:20px;">
+          <div style="display:flex;justify-content:space-between;font-size:0.9rem;margin-bottom:8px;">
+            <span style="color:var(--text3);">Sous-total</span><span id="checkoutSubtotal" style="font-weight:600;"></span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:0.9rem;margin-bottom:8px;">
+            <span style="color:var(--text3);">Livraison</span><span style="color:var(--green);font-weight:600;">Gratuite</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:1.1rem;font-weight:700;padding-top:12px;border-top:1px solid var(--border);">
+            <span>Total</span><span id="checkoutTotal" style="color:var(--primary);"></span>
+          </div>
+        </div>
+        <button class="whatsapp-btn" onclick="confirmOrderWhatsApp()">
+          <span style="font-size:1.3rem;">💬</span>
+          Confirmer via WhatsApp
+        </button>
+        <p style="text-align:center;font-size:0.8rem;color:var(--text3);margin-top:12px;">Votre commande sera envoyée directement sur WhatsApp pour confirmation</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADD PRODUCT MODAL -->
+<div class="modal-overlay" id="addProductModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Ajouter un plat</h2>
+      <button class="close-btn" onclick="closeModal('addProductModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Nom du plat</label>
+        <input class="form-input" type="text" placeholder="Ex: Attiéké Poisson Braisé">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Catégorie</label>
+          <select class="form-input">
+            <option value="entree">Entrée</option>
+            <option value="plat" selected>Plat principal</option>
+            <option value="dessert">Dessert</option>
+            <option value="boisson">Boisson</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Prix (FCFA)</label>
+          <input class="form-input" type="number" placeholder="2500">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea class="form-input" rows="3" placeholder="Description du plat..."></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Prix promo (optionnel)</label>
+          <input class="form-input" type="number" placeholder="2000">
+        </div>
+        <div class="form-group">
+          <label>Disponibilité</label>
+          <select class="form-input">
+            <option>Disponible</option>
+            <option>Épuisé</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Image (emoji pour démo)</label>
+        <input class="form-input" type="text" placeholder="🍲" id="newDishEmoji">
+      </div>
+      <button class="btn-submit" onclick="addProduct()">Ajouter le plat</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ========== DATA ==========
+const dishes = [
+  {id:1,name:"Attiéké Poisson Braisé",cat:"plat",price:2500,emoji:"🐟",desc:"Attiéké frais avec poisson braisé, tomates, oignons et sauce spéciale",rating:4.9,reviews:142,promo:false,popular:true},
+  {id:2,name:"Foutou Soupe Graine",cat:"plat",price:3000,emoji:"🥘",desc:"Foutou banane et igname avec soupe de graine traditionnelle",rating:4.8,reviews:98,promo:false,popular:true},
+  {id:3,name:"Kedjenou de Poulet",cat:"plat",price:3500,emoji:"🍗",desc:"Poulet mijoté aux épices ivoiriennes dans une canari en argile",rating:4.9,reviews:87,promo:true,oldPrice:4000,popular:true},
+  {id:4,name:"Riz Sauce Graine",cat:"plat",price:2000,emoji:"🍚",desc:"Riz blanc servi avec sauce graine de palme et viande de bœuf",rating:4.7,reviews:203,promo:false,popular:false},
+  {id:5,name:"Aloco Poulet",cat:"entree",price:1500,emoji:"🍌",desc:"Bananes plantains frites dorées accompagnées de poulet grillé",rating:4.6,reviews:156,promo:true,oldPrice:2000,popular:true},
+  {id:6,name:"Salade Ivoirienne",cat:"entree",price:1200,emoji:"🥗",desc:"Salade fraîche avec légumes locaux, avocat et vinaigrette maison",rating:4.5,reviews:67,promo:false,popular:false},
+  {id:7,name:"Thiéboudienne",cat:"plat",price:2800,emoji:"🍛",desc:"Riz au poisson sénégalais, le plus célèbre plat d'Afrique de l'Ouest",rating:4.8,reviews:112,promo:false,popular:true},
+  {id:8,name:"Bangui au Poulet",cat:"plat",price:2500,emoji:"🍲",desc:"Poulet en sauce d'arachide, recette traditionnelle du nord",rating:4.7,reviews:78,promo:false,popular:false},
+  {id:9,name:"Jus de Bissap",cat:"boisson",price:500,emoji:"🍹",desc:"Jus naturel de fleurs d'hibiscus, frais et désaltérant",rating:4.9,reviews:245,promo:false,popular:true},
+  {id:10,name:"Degue au Lait",cat:"dessert",price:1000,emoji:"🥛",desc:"Crème de mil fermenté au lait condensé, dessert traditionnel",rating:4.8,reviews:89,promo:false,popular:false},
+  {id:11,name:"Thiakry",cat:"dessert",price:900,emoji:"🍮",desc:"Couscous de mil sucré au yaourt et lait concentré",rating:4.6,reviews:43,promo:true,oldPrice:1200,popular:false},
+  {id:12,name:"Eau de Coco Fraîche",cat:"boisson",price:700,emoji:"🥥",desc:"Eau de coco fraîchement extraite, naturelle et hydratante",rating:4.9,reviews:178,promo:false,popular:true},
+];
+
+let cart = [];
+let currentProductId = null;
+let selectedPayment = 'mtn';
+
+// ========== INIT ==========
+document.addEventListener('DOMContentLoaded',()=>{
+  renderFeatured();
+  renderMenu(dishes);
+  renderAdminProducts();
+});
+
+// ========== PAGES ==========
+function showPage(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l=>{
+    if(l.getAttribute('onclick')&&l.getAttribute('onclick').includes("'"+page+"'"))l.classList.add('active');
+  });
+  window.scrollTo(0,0);
+}
+
+function setMobActive(el){
+  document.querySelectorAll('.mob-nav-item').forEach(i=>i.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function toggleMobileMenu(){
+  const links=document.getElementById('navLinks');
+  links.style.display=links.style.display==='flex'?'none':'flex';
+}
+
+// ========== RENDER DISHES ==========
+function createDishCard(d,featured=false){
+  return `<div class="dish-card">
+    <div class="dish-img">
+      ${d.promo?'<span class="dish-badge promo">Promo</span>':''}
+      ${d.popular&&!d.promo?'<span class="dish-badge">Populaire</span>':''}
+      <span class="dish-fav">🤍</span>
+      <span style="font-size:${featured?'4.5':'4'}rem">${d.emoji}</span>
+    </div>
+    <div class="dish-body">
+      <div class="dish-cat">${getCatLabel(d.cat)}</div>
+      <div class="dish-name">${d.name}</div>
+      <div class="dish-desc">${d.desc}</div>
+      <div class="dish-footer">
+        <div>
+          <span class="dish-price">${d.price.toLocaleString()} <span>FCFA</span></span>
+          ${d.oldPrice?`<span class="dish-old-price">${d.oldPrice.toLocaleString()} F</span>`:''}
+          <div class="stars" style="margin-top:4px;">
+            ${'⭐'.repeat(Math.floor(d.rating))}
+            <span>(${d.reviews})</span>
+          </div>
+        </div>
+        <button class="add-btn" onclick="addToCart(${d.id})" title="Ajouter au panier">+</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function getCatLabel(cat){
+  const map={entree:'🥗 Entrée',plat:'🍲 Plat principal',dessert:'🍮 Dessert',boisson:'🥤 Boisson'};
+  return map[cat]||cat;
+}
+
+function renderFeatured(){
+  const featured=dishes.filter(d=>d.popular).slice(0,8);
+  document.getElementById('featuredGrid').innerHTML=featured.map(d=>createDishCard(d,true)).join('');
+}
+
+function renderMenu(list){
+  document.getElementById('menuGrid').innerHTML=list.length
+    ?list.map(d=>createDishCard(d)).join('')
+    :'<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--text3);"><div style="font-size:3rem;margin-bottom:16px;">🔍</div><p>Aucun plat trouvé</p></div>';
+}
+
+function filterMenu(){
+  const search=document.getElementById('searchInput').value.toLowerCase();
+  const cat=document.getElementById('catFilter').value;
+  const sort=document.getElementById('sortFilter').value;
+  let list=dishes.filter(d=>{
+    const matchSearch=d.name.toLowerCase().includes(search)||d.desc.toLowerCase().includes(search);
+    const matchCat=!cat||d.cat===cat;
+    return matchSearch&&matchCat;
+  });
+  if(sort==='price-asc') list.sort((a,b)=>a.price-b.price);
+  else if(sort==='price-desc') list.sort((a,b)=>b.price-a.price);
+  else if(sort==='popular') list.sort((a,b)=>b.reviews-a.reviews);
+  else if(sort==='promo') list=list.filter(d=>d.promo).concat(list.filter(d=>!d.promo));
+  renderMenu(list);
+}
+
+function filterCat(cat){
+  document.querySelectorAll('.cat-card').forEach(c=>c.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  showPage('menu');
+  document.getElementById('catFilter').value=cat==='all'?'':cat;
+  filterMenu();
+}
+
+// ========== CART ==========
+function addToCart(id){
+  const dish=dishes.find(d=>d.id===id);
+  if(!dish)return;
+  const existing=cart.find(i=>i.id===id);
+  if(existing) existing.qty++;
+  else cart.push({...dish,qty:1});
+  updateCartUI();
+  showToast(`✅ ${dish.emoji} ${dish.name} ajouté au panier`,'success');
+}
+
+function updateCartUI(){
+  const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const count=cart.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cartCount').textContent=count;
+  if(cart.length===0){
+    document.getElementById('cartItems').innerHTML=`<div class="cart-empty"><div class="cart-empty-icon">🛒</div><p style="font-weight:600;margin-bottom:8px;">Votre panier est vide</p><p style="font-size:0.85rem;color:var(--text3);">Ajoutez des plats pour commander</p></div>`;
+    document.getElementById('cartFooter').style.display='none';
+  } else {
+    document.getElementById('cartItems').innerHTML=cart.map(i=>`
+      <div class="cart-item">
+        <div class="cart-item-img">${i.emoji}</div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${i.name}</div>
+          <div class="cart-item-price">${(i.price*i.qty).toLocaleString()} FCFA</div>
+          <div class="cart-item-qty">
+            <button class="qty-btn" onclick="changeQty(${i.id},-1)">−</button>
+            <span class="qty-num">${i.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${i.id},1)">+</button>
+            <span class="cart-item-del" onclick="removeFromCart(${i.id})">🗑️</span>
+          </div>
+        </div>
+      </div>`).join('');
+    document.getElementById('cartSubtotal').textContent=total.toLocaleString()+' FCFA';
+    document.getElementById('cartTotal').textContent=total.toLocaleString()+' FCFA';
+    document.getElementById('cartFooter').style.display='block';
+  }
+}
+
+function changeQty(id,delta){
+  const item=cart.find(i=>i.id===id);
+  if(!item)return;
+  item.qty+=delta;
+  if(item.qty<=0) cart=cart.filter(i=>i.id!==id);
+  updateCartUI();
+}
+
+function removeFromCart(id){
+  cart=cart.filter(i=>i.id!==id);
+  updateCartUI();
+  showToast('🗑️ Article retiré du panier');
+}
+
+function toggleCart(){
+  const overlay=document.getElementById('cartOverlay');
+  const sidebar=document.getElementById('cartSidebar');
+  overlay.classList.toggle('open');
+  sidebar.classList.toggle('open');
+}
+
+// ========== CHECKOUT ==========
+function openCheckout(){
+  toggleCart();
+  const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  document.getElementById('checkoutSubtotal').textContent=total.toLocaleString()+' FCFA';
+  document.getElementById('checkoutTotal').textContent=total.toLocaleString()+' FCFA';
+  openModal('checkoutModal');
+}
+
+function selectPayment(el,method){
+  document.querySelectorAll('.pay-opt').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedPayment=method;
+  const mmInput=document.getElementById('mobileMoneyInput');
+  mmInput.style.display=method==='cash'?'none':'block';
+}
+
+function confirmOrderWhatsApp(){
+  const phone='+2250779535795'; // Restaurant WhatsApp number
+  const items=cart.map(i=>`• ${i.emoji} ${i.name} ×${i.qty} = ${(i.price*i.qty).toLocaleString()} FCFA`).join('\n');
+  const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const paymentLabel={mtn:'MTN Money',orange:'Orange Money',moov:'Moov Money',cash:'Paiement à la livraison'}[selectedPayment];
+  const msg=`🍽️ *Nouvelle commande — IvoireRestaurant*\n\n${items}\n\n💰 *Total: ${total.toLocaleString()} FCFA*\n💳 *Paiement: ${paymentLabel}*\n\nMerci de confirmer ma commande ! 🙏`;
+  const url=`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+  window.open(url,'_blank');
+  closeModal('checkoutModal');
+  cart=[];
+  updateCartUI();
+  showToast('📱 Redirection WhatsApp...','success');
+  setTimeout(()=>showPage('track'),1000);
+}
+
+// ========== ADMIN ==========
+function showAdminSection(section){
+  document.querySelectorAll('.admin-section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('admin-'+section).classList.add('active');
+  document.querySelectorAll('.sidebar-nav a').forEach(a=>a.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+}
+
+function renderAdminProducts(){
+  const tbody=document.getElementById('adminProductTable');
+  if(!tbody)return;
+  tbody.innerHTML=dishes.map(d=>`
+    <tr>
+      <td><div style="display:flex;align-items:center;gap:10px;"><span style="font-size:1.5rem;">${d.emoji}</span><strong>${d.name}</strong></div></td>
+      <td>${getCatLabel(d.cat)}</td>
+      <td style="font-weight:700;color:var(--primary);">${d.price.toLocaleString()} F</td>
+      <td><span class="status ${d.popular?'status-done':'status-confirmed'}">Disponible</span></td>
+      <td style="color:var(--gold);">${d.rating}⭐</td>
+      <td><div class="action-btns"><button class="btn-action btn-edit" onclick="showToast('✏️ Modification en cours','success')">Modifier</button><button class="btn-action btn-del" onclick="showToast('🗑️ Plat supprimé')">Supprimer</button></div></td>
+    </tr>`).join('');
+}
+
+function addProduct(){
+  const emoji=document.getElementById('newDishEmoji').value||'🍲';
+  showToast(`✅ ${emoji} Plat ajouté avec succès !`,'success');
+  closeModal('addProductModal');
+  renderAdminProducts();
+}
+
+// ========== TRACKING ==========
+function trackOrder(){
+  const code=document.getElementById('trackInput').value.trim();
+  if(!code){showToast('❌ Entrez un numéro de commande','error');return;}
+  document.getElementById('demoTrack').style.display='block';
+  showToast('✅ Commande trouvée !','success');
+}
+
+// ========== AUTH ==========
+function handleLogin(){
+  closeModal('loginModal');
+  showToast('✅ Connexion réussie ! Bienvenue 👋','success');
+}
+function handleRegister(){
+  closeModal('registerModal');
+  showToast('✅ Compte créé avec succès ! Bienvenue 🎉','success');
+}
+
+// ========== MODALS ==========
+function openModal(id){
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(id){
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow='';
+}
+document.querySelectorAll('.modal-overlay').forEach(overlay=>{
+  overlay.addEventListener('click',function(e){if(e.target===this)closeModal(this.id);});
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal-overlay.open').forEach(m=>closeModal(m.id));});
+
+// ========== TOAST ==========
+function showToast(msg,type=''){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.className='toast'+(type?' '+type:'');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// ========== MISC ==========
+function filterOrders(status){showToast('Filtre appliqué','success');}
+</script>
+</body>
+</html>
